@@ -34,11 +34,11 @@ Em muitas empresas, a área de Recursos Humanos precisa acompanhar informações
 
 **Como as tabelas se ligam:** cada tabela se liga à outra por um código que aparece nas duas.
 
-- Funcionário → Cargo: `JOB_ID` (está em `EMPLOYEES` e em `JOBS`)
-- Funcionário → Departamento: `DEPARTMENT_ID` (está em `EMPLOYEES` e em `DEPARTMENTS`)
-- Departamento → Local: `LOCATION_ID` (está em `DEPARTMENTS` e em `LOCATIONS`)
-- Local → País: `COUNTRY_ID` (está em `LOCATIONS` e em `COUNTRIES`)
-- País → Região: `REGION_ID` (está em `COUNTRIES` e em `REGIONS`)
+- Funcionário + Cargo: `JOB_ID` (está em `EMPLOYEES` e em `JOBS`)
+- Funcionário + Departamento: `DEPARTMENT_ID` (está em `EMPLOYEES` e em `DEPARTMENTS`)
+- Departamento + Local: `LOCATION_ID` (está em `DEPARTMENTS` e em `LOCATIONS`)
+- Local + País: `COUNTRY_ID` (está em `LOCATIONS` e em `COUNTRIES`)
+- País + Região: `REGION_ID` (está em `COUNTRIES` e em `REGIONS`)
 
 ## Problema a ser resolvido
 
@@ -61,10 +61,10 @@ Entender melhor a distribuição dos salários, a relação entre cargos e depar
 
 ## Organização das tarefas
 
-- [ ] Montar a Query 1
-- [ ] Montar a Query 2
-- [ ] Salvar as consultas em arquivos `.sql`
-- [ ] Exportar os dados para CSV
+- [x] Montar a Query 1
+- [x] Montar a Query 2
+- [x] Salvar as consultas em arquivos `.sql`
+- [x] Exportar os dados para CSV
 - [ ] Ler os CSVs no Python
 - [ ] Fazer a análise exploratória
 - [ ] Criar os gráficos
@@ -74,3 +74,38 @@ Entender melhor a distribuição dos salários, a relação entre cargos e depar
 - [ ] Submeter os links no AVA (até 14/12/2026, às 22h)
 
 ---
+## Consultas SQL
+
+| Consulta | Arquivo | Pergunta que responde | Tabelas ligadas (`LEFT JOIN`) | Filtro (`WHERE`) | Resultado |
+|---|---|---|---|---|---|
+| Query 1 | `query_01_rh.sql` | Como os salários se distribuem entre departamentos e cargos? | EMPLOYEES com JOBS e DEPARTMENTS | `SALARY IS NOT NULL` | `query_01_rh.csv` (107 linhas) |
+| Query 2 | `query_02_rh.sql` | Como os salários se distribuem entre regiões? | EMPLOYEES com DEPARTMENTS, LOCATIONS, COUNTRIES e REGIONS | `SALARY IS NOT NULL` | `query_02_rh.csv` (107 linhas) |
+
+Antes das duas consultas, fiz uma exploração do esquema HR, registrada em `exploracao_rh.sql`.
+
+## Como os dados foram buscados e tratados
+
+- **Onde:** as consultas foram executadas no FreeSQL (Oracle online), no esquema HR, sem instalar nada.
+- **Exploração:** conferi as tabelas, as colunas e os valores vazios. Todos os 107 funcionários têm salário e cargo, todos os departamentos têm localização, 1 funcionário não tem departamento e 16 departamentos não têm funcionários.
+- **Por que `LEFT JOIN`:** ele parte da tabela de funcionários e mantém todos eles, mesmo o que não tem departamento. Com `INNER JOIN` essa pessoa sumiria sem aviso.
+- **Sem `GROUP BY`:** cada consulta devolve uma linha por funcionário. Média, mediana e outliers são calculados depois, no Python.
+- **Exportação:** os resultados foram exportados em CSV pelo botão Download do FreeSQL.
+- **Tratamento no Python:** o funcionário sem departamento será identificado como "Sem departamento".
+
+## Análise em Python
+
+- Leitura dos arquivos `query_01_rh.csv` e `query_02_rh.csv`
+- Estatísticas descritivas: média, mediana, valor mínimo e valor máximo
+- Gráficos: histograma (distribuição de salários) e/ou boxplot (salário por departamento ou por região)
+- Identificação de outliers (salários fora do padrão)
+
+**Explicação da análise:** (a preencher)
+
+## Principais resultados e insights
+
+(a preencher depois da análise)
+
+## Gráficos
+
+(inserir aqui as imagens dos gráficos gerados)
+
